@@ -6,16 +6,29 @@ A full-stack ERP web application built for small retail businesses to manage led
 
 ---
 
+## Screenshots
+
+### Dashboard
+![SmartERP Dashboard](screenshots/dashboard.jpg)
+
+### Application Features
+![SmartERP Features](screenshots/feature.jpg)
+
+### Protected API
+![SmartERP Protected API](screenshots/protected-api.png)
+
+---
+
 ## Features
 
-- **Authentication** — JWT-based signup/login with BCrypt password hashing and Spring Security
-- **Ledger Management** — Create and manage Customer, Supplier, Expense, and Income ledgers with balance tracking
-- **Inventory Management** — Track stock items with purchase/selling prices, quantities, units, and low stock alerts
-- **Sales Vouchers** — Record sales transactions; automatically deducts stock and updates customer ledger balance
-- **Purchase Vouchers** — Record purchase transactions; automatically increases stock and updates supplier ledger balance
-- **PDF Invoice Generation** — Generate downloadable A4 PDF invoices for any voucher using iText
-- **AI Business Reports** — Feed live ledger and invoice data to Groq LLM (Llama 3.3) for plain-English business insights and recommendations
-- **Dashboard** — Real-time summary of ledgers, stock items, invoices, and low stock alerts
+- **Authentication** — JWT-based signup/login with BCrypt password hashing and Spring Security.
+- **Ledger Management** — Create and manage Customer, Supplier, Expense, and Income ledgers with balance tracking.
+- **Inventory Management** — Track stock items with purchase/selling prices, quantities, units, and low stock alerts.
+- **Sales Vouchers** — Record sales transactions; automatically deducts stock and updates customer ledger balance.
+- **Purchase Vouchers** — Record purchase transactions; automatically increases stock and updates supplier ledger balance.
+- **PDF Invoice Generation** — Generate downloadable A4 PDF invoices for any voucher using iText.
+- **AI Business Reports** — Feed live ledger and invoice data to Groq LLM (Llama 3.3) for plain-English business insights and recommendations.
+- **Dashboard** — Real-time summary of ledgers, stock items, invoices, and low stock alerts.
 
 ---
 
@@ -44,7 +57,7 @@ A full-stack ERP web application built for small retail businesses to manage led
 
 ## Project Structure
 
-```
+```text
 smarterp/
 ├── src/                        # Spring Boot backend
 │   └── main/java/com/smarterp/
@@ -62,7 +75,11 @@ smarterp/
 │       ├── components/         # Sidebar, ProtectedRoute
 │       ├── api/                # Axios config
 │       └── context/            # Auth context
-├── Dockerfile                  # Docker build for Render
+├── screenshots/
+│   ├── dashboard.jpg
+│   ├── feature.jpg
+│   └── protected-api.png
+├── Dockerfile
 └── pom.xml
 ```
 
@@ -70,15 +87,17 @@ smarterp/
 
 ## API Endpoints
 
-### Auth
+### Authentication
+
 | Method | Endpoint | Description |
-|--------|----------|-------------|
+|---|---|---|
 | POST | `/api/auth/signup` | Register new user |
 | POST | `/api/auth/login` | Login and get JWT token |
 
 ### Ledgers
+
 | Method | Endpoint | Description |
-|--------|----------|-------------|
+|---|---|---|
 | GET | `/api/ledgers` | Get all ledgers |
 | GET | `/api/ledgers/type/{type}` | Get ledgers by type |
 | POST | `/api/ledgers` | Create ledger |
@@ -86,8 +105,9 @@ smarterp/
 | DELETE | `/api/ledgers/{id}` | Delete ledger |
 
 ### Stock Items
+
 | Method | Endpoint | Description |
-|--------|----------|-------------|
+|---|---|---|
 | GET | `/api/stock-items` | Get all stock items |
 | GET | `/api/stock-items/{id}` | Get stock item by ID |
 | GET | `/api/stock-items/low-stock` | Get low stock items |
@@ -96,8 +116,9 @@ smarterp/
 | DELETE | `/api/stock-items/{id}` | Delete stock item |
 
 ### Invoices (Vouchers)
+
 | Method | Endpoint | Description |
-|--------|----------|-------------|
+|---|---|---|
 | GET | `/api/invoices` | Get all invoices |
 | GET | `/api/invoices/{id}` | Get invoice by ID |
 | GET | `/api/invoices/type/{type}` | Get invoices by type |
@@ -105,8 +126,9 @@ smarterp/
 | POST | `/api/invoices` | Create invoice (auto-updates stock + ledger) |
 
 ### Reports
+
 | Method | Endpoint | Description |
-|--------|----------|-------------|
+|---|---|---|
 | GET | `/api/reports` | Get business report with AI summary |
 
 ---
@@ -114,34 +136,38 @@ smarterp/
 ## Local Setup
 
 ### Prerequisites
+
 - Java 21
 - Maven
 - Node.js 18+
 - Supabase account (PostgreSQL)
-- Groq API key ([console.groq.com](https://console.groq.com))
+- Groq API key ([Groq Console](https://console.groq.com))
 
 ### Backend
 
-1. Clone the repo:
+1. Clone the repository:
+
 ```bash
-git clone https://github.com/AnuvabPol7/smarterp.git
+git clone https://github.com/AnuvabPal7/smarterp.git
 cd smarterp
 ```
 
-2. Set environment variables (Windows):
-```
+2. Set the following environment variables in Windows:
+
+```text
 DB_PASSWORD=your-supabase-db-password
 GROQ_API_KEY=your-groq-api-key
 ```
 
-3. Update `src/main/resources/application.yml` with your Supabase connection URL
+3. Update `src/main/resources/application.yml` with your Supabase connection URL.
 
 4. Run the backend:
+
 ```bash
 mvn spring-boot:run
 ```
 
-Backend runs at `http://localhost:8080`
+Backend runs at `http://localhost:8080`.
 
 ### Frontend
 
@@ -151,54 +177,54 @@ npm install
 npm run dev
 ```
 
-Frontend runs at `http://localhost:5173`
+Frontend runs at `http://localhost:5173`.
 
 ---
 
 ## How It Works
 
 ### Business Flow
-```
+
+```text
 Add Stock Items (products)
-        ↓
+       ↓
 Create Purchase Voucher (buy from supplier)
-→ Stock quantity increases automatically
-→ Supplier ledger balance updates
-        ↓
+       ↓
+Stock quantity increases automatically
+       ↓
+Supplier ledger balance updates
+       ↓
 Create Sales Voucher (sell to customer)
-→ Stock quantity decreases automatically
-→ Customer ledger balance updates
-        ↓
+       ↓
+Stock quantity decreases automatically
+       ↓
+Customer ledger balance updates
+       ↓
 Generate PDF Invoice for customer
-        ↓
+       ↓
 View AI-powered business report
 ```
 
 ### AI Reports
-Business data (total sales, purchases, profit/loss, stock counts, low stock alerts) is sent to Groq's Llama 3.3 70B model which returns plain-English business insights and actionable recommendations.
+
+Business data (total sales, purchases, profit/loss, stock counts, and low stock alerts) is sent to Groq's Llama 3.3 70B model, which returns plain-English business insights and actionable recommendations.
 
 ---
 
 ## Deployment
 
 ### Backend (Render)
-- Dockerfile included at project root
-- Set environment variables in Render dashboard: `DB_PASSWORD`, `GROQ_API_KEY`
-- Auto-deploys on push to `main`
+
+- Dockerfile included at project root.
+- Set environment variables in Render dashboard: `DB_PASSWORD`, `GROQ_API_KEY`.
+- Auto-deploys on push to `main`.
 
 ### Frontend (Vercel)
-- Root directory set to `frontend/`
-- Framework preset: Vite
-- Auto-deploys on push to `main`
+
+- Root directory set to `frontend/`.
+- Framework preset: Vite.
+- Auto-deploys on push to `main`.
 
 ---
 
-## Screenshots
-
-| Dashboard | Ledgers | Vouchers |
-|-----------|---------|----------|
-| Live stats overview | Customer/Supplier accounts | Sales & Purchase records |
-
-| Reports | PDF Invoice |
-|---------|-------------|
-| AI-powered insights | Downloadable A4 invoice |
+**Developed by Anuvab Pal**
