@@ -27,7 +27,7 @@ A full-stack ERP web application built for small retail businesses to manage led
 - **Sales Vouchers** — Record sales transactions; automatically deducts stock and updates customer ledger balance.
 - **Purchase Vouchers** — Record purchase transactions; automatically increases stock and updates supplier ledger balance.
 - **PDF Invoice Generation** — Generate downloadable A4 PDF invoices for any voucher using iText.
-- **AI Business Reports** — Feed live ledger and invoice data to Groq LLM (Llama 3.3) for plain-English business insights and recommendations.
+- **AI Business Reports** — Feed live ledger and invoice data to a Groq-hosted LLM for plain-English business insights and recommendations.
 - **Dashboard** — Real-time summary of ledgers, stock items, invoices, and low stock alerts.
 
 ---
@@ -38,9 +38,9 @@ A full-stack ERP web application built for small retail businesses to manage led
 - Java 21, Spring Boot 3.5
 - Spring Security + JWT (JJWT 0.12.6)
 - Spring Data JPA + Hibernate
-- PostgreSQL (Supabase)
+- PostgreSQL (Neon)
 - iText 5.5 (PDF generation)
-- Groq API — Llama 3.3 70B (AI reports)
+- Groq API (AI reports)
 
 **Frontend**
 - React 18 + Vite
@@ -51,7 +51,7 @@ A full-stack ERP web application built for small retail businesses to manage led
 **Deployment**
 - Backend: Render (Docker)
 - Frontend: Vercel
-- Database: Supabase (PostgreSQL)
+- Database: Neon (PostgreSQL)
 
 ---
 
@@ -86,6 +86,8 @@ smarterp/
 ---
 
 ## API Endpoints
+
+Every endpoint except `/api/auth/**` requires a valid `Authorization: Bearer <token>` header; requests without one get a `401` JSON error.
 
 ### Authentication
 
@@ -140,7 +142,7 @@ smarterp/
 - Java 21
 - Maven
 - Node.js 18+
-- Supabase account (PostgreSQL)
+- Neon account (PostgreSQL)
 - Groq API key ([Groq Console](https://console.groq.com))
 
 ### Backend
@@ -155,11 +157,13 @@ cd smarterp
 2. Set the following environment variables in Windows:
 
 ```text
-DB_PASSWORD=your-supabase-db-password
+SE_PASSWORD=your-neon-db-password
+JWT_SECRET=a-long-random-string-of-at-least-32-characters
 GROQ_API_KEY=your-groq-api-key
+GROQ_MODEL=<model-id>   # optional, see console.groq.com/docs/models
 ```
 
-3. Update `src/main/resources/application.yml` with your Supabase connection URL.
+3. Update the datasource URL and username in `src/main/resources/application.yaml` with your Neon connection details.
 
 4. Run the backend:
 
@@ -207,7 +211,7 @@ View AI-powered business report
 
 ### AI Reports
 
-Business data (total sales, purchases, profit/loss, stock counts, and low stock alerts) is sent to Groq's Llama 3.3 70B model, which returns plain-English business insights and actionable recommendations.
+Business data (total sales, purchases, profit/loss, stock counts, and low stock alerts) is sent to a Groq-hosted LLM, which returns plain-English business insights and actionable recommendations.
 
 ---
 
@@ -216,7 +220,7 @@ Business data (total sales, purchases, profit/loss, stock counts, and low stock 
 ### Backend (Render)
 
 - Dockerfile included at project root.
-- Set environment variables in Render dashboard: `DB_PASSWORD`, `GROQ_API_KEY`.
+- Set environment variables in Render dashboard: `SE_PASSWORD`, `JWT_SECRET`, `GROQ_API_KEY` (and optionally `GROQ_MODEL`).
 - Auto-deploys on push to `main`.
 
 ### Frontend (Vercel)
